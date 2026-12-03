@@ -1,0 +1,9 @@
+Anzish_POS_Backups/
+data/
+logs/
+reports/
+tests/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env

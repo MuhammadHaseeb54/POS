@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anzish Shopping Center — POS</title>
+  <link rel="stylesheet" href="/styles.css?v=3" />
+</head>
+<body>
+  <!-- Custom Theme-Matched Loading Overlay -->
+  <div id="app-loader" class="app-loader" aria-hidden="true">
+    <div class="loader-core">
+      <div class="loader-ring"></div>
+      <div class="loader-ring loader-ring-inner"></div>
+      <img src="/assets/anzish_logo.png" alt="" class="loader-logo" onerror="this.style.display='none'" />
+    </div>
+    <div class="loader-caption">ANZISH POS</div>
+  </div>
+
+  <!-- Magical Particle Starfield + Cursor Halo -->
+  <canvas id="magic-particles" class="magic-particles" aria-hidden="true"></canvas>
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Ambient Background Glows -->
+  <div class="bg-orb bg-orb-1" data-parallax="0.06"></div>
+  <div class="bg-orb bg-orb-2" data-parallax="-0.05"></div>
+  <div class="bg-orb bg-orb-3" data-parallax="0.04"></div>
+
+  <!-- Toast notification container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close" class="icon-btn" title="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= FRONT PAGE (BEFORE SIGN IN) ================= -->
+  <div id="landing-screen" class="landing-screen">
+    <header class="landing-nav">
+      <div class="brand-cluster">
+        <img src="/assets/anzish_logo.png" alt="Anzish Logo" class="brand-logo-sm logo-cinematic" onerror="this.style.display='none'" />
+        <div>
+          <div class="shop-title">ANZISH POS</div>
+          <div class="shop-sub">Cosmetics &amp; General Store</div>
+        </div>
+      </div>
+
+      <nav class="landing-links" aria-label="Landing sections">
+        <a href="#hero-section" class="landing-link active">Home</a>
+        <a href="#highlights-section" class="landing-link">Features</a>
+        <a href="#modules-section" class="landing-link">Modules</a>
+        <a href="#contact-section" class="landing-link">Contact</a>
+      </nav>
+
+      <div class="landing-actions">
+        <button id="landing-theme-btn" class="theme-pill" type="button" title="Switch Dark / Light Mode">
+          <span class="theme-dot"></span>
+          <span class="theme-label">Dark Mode</span>
+        </button>
+        <button id="landing-signin-btn" class="btn btn-glow" type="button">Sign In &rarr;</button>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <!-- Hero Section (Inspired by 3D Glass Prism Mockup in Same Cyan/Emerald/Amber Theme) -->
+      <section id="hero-section" class="hero-stage">
+        <div class="hero-copy reveal reveal-visible">
+          <div class="hero-badge">
+            <span class="badge-pulse"></span>
+            <span>Smart Retail &amp; Cosmetics POS &bull; PKR</span>
+          </div>
+          <h1 class="landing-headline">
+            Discover New<br />
+            Dimensions in<br />
+            <span class="gradient-text">Retail Intelligence</span>
+          </h1>
+          <p class="landing-lead">
+            Unified Point of Sale, real-time inventory, expiry alerts, supplier purchasing,
+            verified backups, and instant PKR analytics crafted for <strong>Anzish Shopping Center</strong>.
+          </p>
+          <div class="hero-cta-row">
+            <button id="hero-launch-btn" class="btn btn-glow btn-lg" type="button">Launch POS Sign In &rarr;</button>
+            <a href="#modules-section" class="btn btn-outline btn-lg">Explore Modules</a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Glass Cube Visual -->
+        <div class="hero-visual" id="hero-cube-stage" data-parallax="-0.04">
+          <div class="cube-aura"></div>
+          <div class="cube-scene">
+            <div class="cube-3d" id="hero-cube-3d">
+              <div class="cube-face cube-front">
+                <div class="cube-inner-badge">ANZISH POS</div>
+              </div>
+              <div class="cube-face cube-back"></div>
+              <div class="cube-face cube-right"></div>
+              <div class="cube-face cube-left"></div>
+              <div class="cube-face cube-top"></div>
+              <div class="cube-face cube-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Column Feature Highlights Row -->
+      <section id="highlights-section" class="highlights-grid">
+        <article class="glass-card feature-card tilt-card reveal">
+          <div class="feature-icon icon-cyan">&#9889;</div>
+          <h3>Precision Billing Counter</h3>
+          <p class="muted small">
+            Instant USB barcode &amp; QR lookup, cart discounts, partial payments, and thermal 80mm / 58mm / A4 PDF receipts.
+          </p>
+        </article>
+        <article class="glass-card feature-card tilt-card reveal">
+          <div class="feature-icon icon-emerald">&#128230;</div>
+          <h3>Dimensional Stock &amp; Expiry</h3>
+          <p class="muted small">
+            Live shelf status tracking, expiring cosmetics warnings, batch adjustments, and permanent movement audit trails.
+          </p>
+        </article>
+        <article class="glass-card feature-card tilt-card reveal">
+          <div class="feature-icon icon-amber">&#128200;</div>
+          <h3>Real-Time Profit &amp; Control</h3>
+          <p class="muted small">
+            Exact paisa COGS math, supplier payables, expense tracking, PDF/Excel/CSV exports, and Admin/Cashier RBAC.
+          </p>
+        </article>
+      </section>
+
+      <!-- Modules Showcase -->
+      <section id="modules-section" class="modules-showcase reveal">
+        <div class="section-heading">
+          <span class="pill pill-cyan">Complete Suite</span>
+          <h2>Everything Your Counter Needs in One Glass Workspace</h2>
+          <p class="muted">Switch seamlessly between Dark &amp; Light mode or shift accounts without leaving the counter.</p>
+        </div>
+        <div class="modules-pill-grid">
+          <div class="glass-card mini-module tilt-card"><strong>Dashboard Analytics</strong><span class="small muted">Health gauge, sales curves &amp; pulse</span></div>
+          <div class="glass-card mini-module tilt-card"><strong>POS &amp; Receipts</strong><span class="small muted">Scan, bill, PDF print &amp; returns</span></div>
+          <div class="glass-card mini-module tilt-card"><strong>Catalog &amp; Labels</strong><span class="small muted">Barcode, QR &amp; category rules</span></div>
+          <div class="glass-card mini-module tilt-card"><strong>Suppliers &amp; Purchases</strong><span class="small muted">Invoices, payables &amp; returns</span></div>
+          <div class="glass-card mini-module tilt-card"><strong>Customers &amp; Expenses</strong><span class="small muted">Purchase ledgers &amp; shop spend</span></div>
+          <div class="glass-card mini-module tilt-card"><strong>Security &amp; Audit</strong><span class="small muted">PBKDF2 auth, RBAC &amp; logs</span></div>
+        </div>
+      </section>
+
+      <!-- Contact / Store Info Footer Card -->
+      <section id="contact-section" class="glass-card contact-card tilt-card reveal">
+        <div>
+          <span class="pill pill-ok">Open for Store Operations</span>
+          <h3 style="margin:8px 0 4px">Anzish Shopping Center</h3>
+          <p class="muted small" style="margin:0">
+            Block 57, Nizamabad, Norang Shah Road, Dera Ghazi Khan, Pakistan &bull; Contact: <strong>03377907400</strong> &bull; Currency: <strong>PKR</strong>
+          </p>
+        </div>
+        <button id="footer-signin-btn" class="btn btn-glow" type="button">Enter Store Portal &rarr;</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= LOGIN VIEW ================= -->
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-top-actions">
+      <button id="back-to-landing-btn" class="glass-chip" type="button">&larr; Back to Front Page</button>
+      <button id="login-theme-btn" class="theme-pill" type="button" title="Switch Dark / Light Mode">
+        <span class="theme-dot"></span>
+        <span class="theme-label">Dark Mode</span>
+      </button>
+    </div>
+
+    <div class="login-card tilt-card">
+      <div class="login-brand">
+        <img src="/assets/anzish_logo.png" alt="Anzish Logo" class="brand-logo-lg logo-cinematic" onerror="this.style.display='none'" />
+        <h1>Anzish POS</h1>
+        <p class="muted small">Block 57, Nizamabad, Norang Shah Road, Dera Ghazi Khan &bull; 03377907400</p>
+      </div>
+
+      <div id="vercel-login-notice" class="notice-banner hidden">
+        <strong>Vercel Preview Mode:</strong> Serverless <code>/tmp</code> SQLite storage resets on idle recycle.
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <label>
+          <span>Username</span>
+          <input type="text" id="login-username" value="admin" autocomplete="username" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="login-password" placeholder="Enter password" autocomplete="current-password" required />
+        </label>
+        <div class="login-options-row">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="remember-default-user" checked />
+            <span>Remember as default user</span>
+          </label>
+          <span class="muted small">Default: <code>admin / admin123</code></span>
+        </div>
+        <div id="login-error" class="error-text hidden"></div>
+        <button type="submit" class="btn btn-glow btn-full">Sign In to Workspace</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN GLASS BENTO POS SHELL ================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <button id="mobile-menu-btn" class="glass-icon-btn mobile-only" title="Navigation">&#9776;</button>
+        <img src="/assets/anzish_logo.png" alt="Logo" class="brand-logo-sm logo-cinematic" onerror="this.style.display='none'" />
+        <div>
+          <div class="shop-title">Anzish POS</div>
+          <div class="shop-sub">Cosmetics &amp; Retail &bull; PKR</div>
+        </div>
+      </div>
+
+      <nav id="top-nav-pills" class="top-nav-pills" aria-label="Primary sections"></nav>
+
+      <div class="top-controls">
+        <span id="vercel-badge" class="pill pill-amber hidden">Vercel /tmp</span>
+        <span id="live-clock" class="clock-pill"></span>
+
+        <button id="theme-toggle-btn" class="theme-pill" type="button" title="Toggle Dark / Light Mode">
+          <span class="theme-dot"></span>
+          <span class="theme-label">Dark</span>
+        </button>
+
+        <button id="role-mode-btn" class="glass-chip hidden" type="button" title="Switch Admin / Cashier Preview Mode"></button>
+
+        <button id="user-switch-btn" class="user-pill" type="button" title="Switch User / Account Menu">
+          <span id="user-avatar" class="avatar-dot">A</span>
+          <span id="user-badge" class="user-pill-text">Admin</span>
+          <span class="caret">&#9662;</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden"></div>
+
+    <div class="workspace-container">
+      <div id="sub-nav-bar" class="sub-nav-bar hidden"></div>
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <script src="/app.js?v=3"></script>
+</body>
+</html>

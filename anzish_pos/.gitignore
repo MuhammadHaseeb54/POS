@@ -1,0 +1,42 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build & Installer Artifacts
+build/
+dist/
+dist_installer/
+*.spec.bak
+
+# Local Runtime Data, Backups, Logs & Exports (Never push live shop data to GitHub)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/.session_active.json
+Anzish_POS_Backups/
+logs/
+reports/receipts/*.pdf
+reports/receipts/*.bin
+reports/labels/*.png
+reports/exports/*.pdf
+reports/exports/*.xlsx
+reports/exports/*.csv
+
+# Secrets & Tooling
+.env
+.env.*
+.vercel/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
