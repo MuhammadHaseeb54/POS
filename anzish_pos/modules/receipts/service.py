@@ -6,7 +6,10 @@ import os
 from pathlib import Path
 from textwrap import wrap
 
-from escpos.printer import Dummy, File as EscposFile, Network, Serial, Usb
+try:
+    from escpos.printer import Dummy, File as EscposFile, Network, Serial, Usb
+except ImportError:  # Optional on serverless/web-only deployments
+    Dummy = EscposFile = Network = Serial = Usb = None  # type: ignore[assignment]
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
@@ -350,6 +353,10 @@ class ReceiptService:
 
     def build_escpos_bytes(self, sale: Sale, layout: str = "80mm") -> bytes:
         """Build raw ESC/POS command bytes using python-escpos Dummy printer."""
+        if Dummy is None:
+            raise ReceiptError(
+                "ESC/POS thermal printing requires optional package 'python-escpos'."
+            )
         printer = Dummy()
         text_receipt = self.format_text_receipt(sale, layout=layout)
         printer.set(align="left")
