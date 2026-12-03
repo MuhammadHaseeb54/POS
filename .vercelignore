@@ -1,0 +1,12 @@
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+anzish_pos/data/
+anzish_pos/logs/
+anzish_pos/reports/
+anzish_pos/Anzish_POS_Backups/
+anzish_pos/tests/
+anzish_pos/__pycache__/
+anzish_pos/.pytest_cache/
+.env
