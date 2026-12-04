@@ -1,8 +1,10 @@
-Anzish_POS_Backups/
-data/
-logs/
-reports/
-tests/
+/Anzish_POS_Backups/
+/data/
+/logs/
+/reports/exports/
+/reports/labels/
+/reports/receipts/
+/tests/
 __pycache__/
 .pytest_cache/
 *.pyc
